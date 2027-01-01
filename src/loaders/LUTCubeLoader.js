@@ -111,9 +111,9 @@ export class LUTCubeLoader extends Loader {
 
 		const regExpTitle = /TITLE +"([^"]*)"/;
 		const regExpSize = /LUT_3D_SIZE +(\d+)/;
-		const regExpDomainMin = /DOMAIN_MIN +([\d.e+-]+) +([\d.e+-]+) +([\d.e+-]+)/;
-		const regExpDomainMax = /DOMAIN_MAX +([\d.e+-]+) +([\d.e+-]+) +([\d.e+-]+)/;
-		const regExpDataPoints = /^([\d.e+-]+) +([\d.e+-]+) +([\d.e+-]+) *$/gm;
+		const regExpDomainMin = /DOMAIN_MIN +([\d.eE+-]+) +([\d.eE+-]+) +([\d.eE+-]+)/;
+		const regExpDomainMax = /DOMAIN_MAX +([\d.eE+-]+) +([\d.eE+-]+) +([\d.eE+-]+)/;
+		const regExpDataPoints = /^([\d.eE+-]+) +([\d.eE+-]+) +([\d.eE+-]+) *$/gm;
 
 		let result = regExpTitle.exec(input);
 		const title = (result !== null) ? result[1] : null;

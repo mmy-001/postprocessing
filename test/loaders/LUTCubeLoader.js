@@ -86,3 +86,19 @@ test("parses input domains with negative values and exponents", t => {
 	t.deepEqual(lut.domainMax.toArray(), [1.5, 2, 16]);
 
 });
+
+test("parses uppercase exponents in input domains and color samples", t => {
+
+	const lut = new LUTCubeLoader().parse([
+		"LUT_3D_SIZE 2",
+		"DOMAIN_MIN -5E-1 0 0",
+		"DOMAIN_MAX 1 1 2E+1",
+		"0 0 0", "2.5E-1 5E-1 1E+0", "0 1 0", "1 1 0",
+		"0 0 1", "1 0 1", "0 1 1", "1 1 1"
+	].join("\n"));
+
+	t.deepEqual(lut.domainMin.toArray(), [-0.5, 0, 0]);
+	t.deepEqual(lut.domainMax.toArray(), [1, 1, 20]);
+	t.deepEqual(Array.from(lut.image.data.slice(4, 12)), [0.25, 0.5, 1, 1, 0, 1, 0, 1]);
+
+});
